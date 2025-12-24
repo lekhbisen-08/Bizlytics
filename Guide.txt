@@ -1,0 +1,70 @@
+1) Open the folder in the XAMPP by E:\xampp\htdocs... Paste the folder in this in order to run the database properly.
+a> Open the xampp control panel
+b> Start the apache then MySQL 
+c> Move to the Folder and open it in vs code 
+
+
+2) RUN this file first in this order only:-
+a> app.py by the terminal and open the link.... Must be http://127.0.0.1:5000/
+b> analysis.py using streamlit ( there should not be any previous streamlit webpage open)... MUST be http://localhost:8501/
+c> dashboard.py using streamlit... MUST be http://localhost:8502/
+d> chatbot.py using streamlit... MUSt be http://localhost:8503/
+
+
+3) Ope the browser and type "http://localhost/Bizlytics/templates/login.php"
+
+READY TO GO------------>
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+ANALYSIS
+-import numpy as np
+-import streamlit as st
+-import pandas as pd
+-import plotly.express as px
+-import traceback
+-import webbrowser
+
+APP
+-from flask import Flask, render_template, request, send_from_directory
+-import os
+-import pandas as pd
+
+CHATBOT
+-import streamlit as st
+-import pandas as pd
+-import numpy as np
+-import webbrowser
+
+DASHBOARD
+-import streamlit as st
+-import pandas as pd
+-import numpy as np
+-import plotly.express as px
+-import plotly.graph_objects as go
+-from io import BytesIO
+-import os
+-from datetime import timedelta
+-from scipy import stats
+
+-try:
+    from statsmodels.tsa.seasonal import seasonal_decompose
+-except Exception:
+    seasonal_decompose = None
+
+-try:
+    from sklearn.cluster import KMeans
+    from sklearn.decomposition import PCA
+    from sklearn.preprocessing import StandardScaler
+-except Exception:
+    KMeans = None
+    PCA = None
+    StandardScaler = None
+
+-import io
+-import plotly.io as pio
+-from openpyxl import Workbook
+-from openpyxl.drawing.image import Image as XLImage
+-from openpyxl.utils.dataframe import dataframe_to_rows
+-from PIL import Image
+-import base64

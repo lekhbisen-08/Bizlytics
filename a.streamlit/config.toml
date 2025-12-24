@@ -1,0 +1,7 @@
+[theme]
+base="dark"
+primaryColor="#00fff7"            # Neon cyan
+secondaryBackgroundColor="#1e1e2f" # Deep dashboard background
+backgroundColor="#121212"          # Main dark background
+textColor="#e0e0e0"                # Light text
+font="sans serif"

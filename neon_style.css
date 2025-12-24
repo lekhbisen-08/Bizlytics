@@ -1,0 +1,157 @@
+/* --------------------- NEON FUTURISTIC THEME --------------------- */
+
+/* ---------- BODY & BACKGROUND ---------- */
+body, .stApp {
+    background-color: #020617; /* Deep dark background */
+    color: #e0e0e0;            /* Default text color */
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+
+/* ---------- HEADINGS ---------- */
+h1, h2, h3, h4, h5, h6 {
+    color: #00ffff; /* Neon cyan headings */
+    font-weight: 700;
+    text-shadow: 0 0 8px #00ffff, 0 0 16px #ff00ff;
+}
+
+/* ---------- MARKDOWN & TEXT ---------- */
+.stMarkdown, .stText, .stExpanderHeader {
+    color: #e5e7eb;
+}
+
+/* ---------- METRICS ---------- */
+.stMetricValue, .stMetricDelta {
+    font-weight: 700;
+    color: #00ffff;
+    text-shadow: 0 0 4px #00ffff;
+}
+
+/* ---------- BUTTONS ---------- */
+.stButton>button {
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    color: #020617;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 0.6em 1.2em;
+    transition: all 0.3s ease;
+}
+.stButton>button:hover {
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px #00ffff, 0 0 20px #ff00ff;
+}
+
+/* ---------- SIDEBAR ---------- */
+.stSidebar {
+    background: #0f172a;
+    color: #e0e0e0;
+    border-right: 1px solid #00ffff;
+}
+.stSidebar .stButton>button {
+    width: 100%;
+}
+
+/* ---------- EXPANDERS ---------- */
+.stExpanderHeader {
+    font-weight: 600;
+    color: #ff00ff;
+    text-shadow: 0 0 4px #ff00ff;
+}
+.stExpanderContent {
+    background-color: #10122a;
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+/* ---------- DATAFRAMES & TABLES ---------- */
+.stDataFrameContainer {
+    background-color: #10122a;
+    border: 1px solid #00ffff;
+    border-radius: 12px;
+}
+.stDataFrameContainer th {
+    background-color: #020617;
+    color: #00ffff;
+}
+.stDataFrameContainer td {
+    color: #e0e0e0;
+}
+
+/* ---------- INPUTS ---------- */
+.stTextInput>div>input, .stNumberInput>div>input, .stTextArea>div>textarea {
+    background-color: #0f172a;
+    color: #e0e0e0;
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+.stTextInput>div>input:focus, .stNumberInput>div>input:focus, .stTextArea>div>textarea:focus {
+    outline: none;
+    border: 1px solid #ff00ff;
+    box-shadow: 0 0 8px #ff00ff;
+}
+
+/* ---------- PLOTLY GRAPHS ---------- */
+.js-plotly-plot .plotly .main-svg {
+    background-color: #020617 !important;
+}
+.plotly .axis text {
+    fill: #e0e0e0 !important;
+}
+.plotly .axis line, .plotly .axis path {
+    stroke: #00ffff !important;
+}
+.plotly .xtick text, .plotly .ytick text {
+    fill: #e0e0e0 !important;
+}
+
+/* ---------- CHATBOT BUBBLES ---------- */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 800px;
+    margin: auto;
+}
+.user-bubble {
+    background: linear-gradient(120deg, #00ffff, #00ffcc);
+    color: #020617;
+    align-self: flex-end;
+    padding: 12px 20px;
+    border-radius: 20px 20px 0 20px;
+    max-width: 70%;
+    text-align: left;
+    box-shadow: 0 0 8px #00ffff;
+}
+.bot-bubble {
+    background: linear-gradient(120deg, #ff00ff, #ff66ff);
+    color: #ffffff;
+    align-self: flex-start;
+    padding: 12px 20px;
+    border-radius: 20px 20px 20px 0;
+    max-width: 70%;
+    text-align: left;
+    box-shadow: 0 0 8px #ff00ff;
+}
+
+/* ---------- CENTERED CONTENT ---------- */
+.center-text {
+    text-align: center;
+}
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- FOOTER / LINKS ---------- */
+a {
+    color: #00ffff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+    color: #ff00ff;
+}

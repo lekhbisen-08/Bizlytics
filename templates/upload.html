@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizlytics Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0, 255, 247, 0.2);
+      border: 1px solid #00fff7;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .table-preview table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0 auto;
+      min-width: 600px;
+    }
+
+    .table-preview th {
+      background-color: #203a43;
+      color: #00fff7;
+      font-weight: bold;
+      text-shadow: 0 0 5px #00fff7;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 12px 18px;
+    }
+
+    .table-preview td {
+      padding: 12px 18px;
+      color: #e0e0e0;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .button-55 {
+      margin: 0 5px;
+      padding: 8px 16px;
+      background-color: #203a43;
+      color: #00fff7;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .button-55:hover {
+      background-color: #00fff7;
+      color: #203a43;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-logo">
+                <img src="Gemini_Generated_Image_ew82qgew82qgew82-removebg-preview.png" alt="Website Image">
+    </div>
+    <div class="right-buttons">
+
+      <a href="home.html">
+      <button><i class="bi bi-house-fill"></i></button>
+      </a>
+
+      
+      <button onclick="window.location.href='http://localhost/lekh/templates/login.php'">
+        <i class="bi bi-box-arrow-in-up"></i>
+      </button>
+      
+      
+      
+      <button onclick="window.location.href='http://localhost:8501/'">
+      <i class="bi bi-graph-up"></i>
+      </button>
+
+      
+      <a href="tel:+919876543210">
+      <button><i class="bi bi-telephone-fill"></i></button>
+      </a>
+
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lekhbisen7@gmail.com"
+       target="_blank">
+       <button><i class="bi bi-envelope-fill"></i></button>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- Upload Section -->
+  <main>
+    <section class="upload-section" style="margin-top: 80px;">
+      <div class="upload-container text-center">
+        <h2 class="mb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-file-earmark-arrow-down-fill me-2" viewBox="0 0 16 16">
+            <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1m-1 4v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 0 1 .708-.708L7.5 11.293V7.5a.5.5 0 0 1 1 0"/>
+          </svg>
+          Upload Your File
+        </h2>
+
+        <p class="upload-subtitle mb-2">
+          Drag & drop your file here or click to select a file.
+        </p>
+
+        <!-- Flask upload form -->
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+          <input type="file" id="fileInput" name="file" accept=".csv,.xlsx">
+          <button type="submit">Upload</button>
+        </form>
+
+        <p class="text-muted mt-2 small">
+          Supported formats: CSV or Excel. Max size: 10MB.
+        </p>
+
+        <!-- Server-side preview -->
+        {% if table_html %}
+          <div class="table-wrapper table-preview">
+            {{ table_html | safe }}
+          </div>
+        {% endif %}
+
+        <!-- User-side preview -->
+        <div id="tablePreview" class="table-wrapper table-preview"></div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer>
+    <div class="bottom-buttons">
+        
+        <button class="button-55" role="button" onclick="window.location.href='http://127.0.0.1:5000'">1</button>
+
+      
+      <button class="button-55" role="button" onclick="window.location.href='http://localhost:8501/'">2</button>
+      
+
+      
+      <button class="button-55" role="button" onclick="window.location.href='http://localhost:8502/'">3</button>
+      
+
+      <a href="end.html">
+      <button class="button-55" role="button">4</button>
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- JS for client-side preview -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const tablePreview = document.getElementById('tablePreview');
+
+    fileInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        let html = '<table>';
+
+        const renderTable = (dataRows) => {
+          const headers = dataRows[0].slice(0,50);
+          html += '<thead><tr>';
+          headers.forEach(cell => html += `<th>${cell}</th>`);
+          html += '</tr></thead>';
+
+          html += '<tbody>';
+          dataRows.slice(1,51).forEach((row, idx) => {
+            const bgColor = (idx % 2 === 0) ? '#1e1e2f' : '#252536';
+            html += `<tr style="background-color:${bgColor};">`;
+            row.slice(0,50).forEach(cell => html += `<td>${cell || ''}</td>`);
+            html += '</tr>';
+          });
+          html += '</tbody>';
+        };
+
+        if(file.name.endsWith(".csv")){
+          const text = e.target.result;
+          const rows = text.split('\n').map(r => r.split(','));
+          renderTable(rows);
+        } else {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, {type:'array'});
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(sheet, {header:1});
+          renderTable(json);
+        }
+
+        html += '</table>';
+        tablePreview.innerHTML = html;
+      };
+
+      if(file.name.endsWith(".csv")) reader.readAsText(file);
+      else reader.readAsArrayBuffer(file);
+    });
+  </script>
+
+</body>
+</html>
